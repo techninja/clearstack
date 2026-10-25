@@ -7,6 +7,7 @@
  *   clearstack update [--force]
  *   clearstack build [og|og-images|all] → generate OG pages and/or images
  *   clearstack check [code|docs|imports|lint|format|types|audit|all|watch]
+ *   clearstack docs <source> [list|search|page] [heading]
  *   clearstack report --json      → structured JSON output for tooling
  *   clearstack                   → interactive menu
  */
@@ -68,6 +69,9 @@ async function run(action) {
       const { check } = await import('../lib/check.js');
       await check(process.cwd(), subs.join(' ') || undefined, { verbose: !!flags.verbose });
     }
+  } else if (action === 'docs') {
+    const { docs } = await import('../lib/docs.js');
+    await docs(args.filter((a) => a !== cmd && !a.startsWith('-')));
   } else if (action === 'report') {
     const { report } = await import('../lib/report.js');
     report(process.cwd(), { json: !!flags.json });
