@@ -6,10 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.42] - 2026-10-25
+
+- feat: add extensible docs browser CLI
+
+
 ## [0.4.41] - 2026-10-18
 
 - bonk: what a dummy!
-
 
 ## [0.4.40] - 2026-10-18
 
