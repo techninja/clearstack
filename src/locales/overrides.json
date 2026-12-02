@@ -14,5 +14,6 @@
   "task.deleteConfirmYes": "Delete",
   "task.deleteConfirmNo": "Keep",
   "form.selectPlaceholder": "Select…",
-  "form.unknownError": "Unknown error"
+  "form.unknownError": "Unknown error",
+  "general.saving": "Saving…"
 }

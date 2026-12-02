@@ -38,6 +38,12 @@ function handleInput(host, event) {
   dispatch(host, 'field-change', { detail: { name: host.name, value: val }, bubbles: true });
 }
 
+function handleBlur(host, event) {
+  const el = /** @type {HTMLInputElement} */ (event.target);
+  const val = host.type === 'boolean' ? String(el.checked) : el.value;
+  dispatch(host, 'field-blur', { detail: { name: host.name, value: val }, bubbles: true });
+}
+
 /** Resolve HTML input type from JSON Schema type + format. */
 function inputType(type, format) {
   if (format === 'email') return 'email';
@@ -79,6 +85,7 @@ export default define({
           name="${name}"
           required="${required}"
           onchange="${handleInput}"
+          onblur="${handleBlur}"
           disabled="${readOnly}"
         >
           <option value="" disabled selected="${!value}">${t('form.selectPlaceholder')}</option>
@@ -93,6 +100,7 @@ export default define({
           name="${name}"
           checked="${value === 'true'}"
           onchange="${handleInput}"
+          onblur="${handleBlur}"
           disabled="${readOnly}"
         />`;
       } else {
@@ -104,6 +112,7 @@ export default define({
           required="${required}"
           readonly="${readOnly}"
           oninput="${handleInput}"
+          onblur="${handleBlur}"
         />`;
       }
 

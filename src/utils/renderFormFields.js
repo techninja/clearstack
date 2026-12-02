@@ -37,6 +37,7 @@ function renderField(name, prop, required, values, fieldErrors) {
 
 /**
  * Render all form fields, using layout groups if provided.
+ * Fields with `hidden: true` in the schema are always skipped.
  * @param {object} schema - JSON Schema
  * @param {object|undefined} layout - Layout definition with groups
  * @param {Record<string, string>} values - Current values
@@ -45,7 +46,7 @@ function renderField(name, prop, required, values, fieldErrors) {
 export function renderFormFields(schema, layout, values, fieldErrors) {
   const props = schema.properties || {};
   const required = schema.required || [];
-  const visible = Object.entries(props).filter(([_, p]) => !p.readOnly && !p.writeOnly);
+  const visible = Object.entries(props).filter(([, p]) => !p.hidden && !p.readOnly && !p.writeOnly);
 
   if (!layout?.groups) {
     return visible.map(([name, prop]) => renderField(name, prop, required, values, fieldErrors));
@@ -53,13 +54,12 @@ export function renderFormFields(schema, layout, values, fieldErrors) {
 
   return layout.groups
     .map((group) => {
-      const fields = group.fields.filter(
-        (n) => props[n] && !props[n].readOnly && !props[n].writeOnly,
-      );
+      const fields = group.fields.filter((n) => props[n] && !props[n].hidden && !props[n].readOnly && !props[n].writeOnly);
       if (!fields.length) return null;
       const cols = group.columns || 1;
       return html`
         <div class="schema-form-group schema-form-cols-${cols}">
+          ${group.label && html`<p class="schema-form-group-label">${group.label}</p>`}
           ${fields.map((n) => renderField(n, props[n], required, values, fieldErrors))}
         </div>
       `;
