@@ -6,10 +6,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.43] - 2026-12-04
+
+- chore: update deps for CVEs
+- chore: random linting
+
+
+- chore: bump all deps to latest including majors (markdownlint-cli2, eslint-plugin-jsdoc, stylelint 18, typescript 7, @web/test-runner-playwright 1.x, @open-wc/testing 5)
+- docs: rename EM_CLEARSTACK_BUILDOUT_FEEDBACK.md → TECH_DEBT.md, broaden scope, add stack recipes and .component auto-import candidates
+
 ## [0.4.42] - 2026-10-25
 
 - feat: add extensible docs browser CLI
-
 
 ## [0.4.41] - 2026-10-18
 
