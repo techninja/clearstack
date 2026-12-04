@@ -47,14 +47,16 @@ export default define({
                 ${t('project.newProject')}
               </button>
             </div>
-            ${creating &&
-            html`
-              <schema-form
-                endpoint="/api/projects"
-                onsubmit="${onProjectCreated}"
-                oncancel="${toggleCreate}"
-              ></schema-form>
-            `}
+            ${
+              creating &&
+              html`
+                <schema-form
+                  endpoint="/api/projects"
+                  onsubmit="${onProjectCreated}"
+                  oncancel="${toggleCreate}"
+                ></schema-form>
+              `
+            }
             ${
               /** @type {any} */ (store).pending(projects) &&
               html`

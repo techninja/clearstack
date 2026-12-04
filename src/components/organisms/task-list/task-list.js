@@ -94,15 +94,17 @@ export default define({
                       onselect="${handleSelect}"
                       ondelete="${handleDelete}"
                     ></task-card>
-                    ${selectedId === task.id &&
-                    html` <div class="task-list-detail">
-                      <schema-form
-                        endpoint="/api/tasks"
-                        entity-id="${task.id}"
-                        onsubmit="${onTaskSaved}"
-                        oncancel="${onEditCancel}"
-                      ></schema-form>
-                    </div>`}
+                    ${
+                      selectedId === task.id &&
+                      html` <div class="task-list-detail">
+                        <schema-form
+                          endpoint="/api/tasks"
+                          entity-id="${task.id}"
+                          onsubmit="${onTaskSaved}"
+                          oncancel="${onEditCancel}"
+                        ></schema-form>
+                      </div>`
+                    }
                   </div>
                 `.key(task.id)
               : html`<div class="task-list-item loading"><span class="spinner"></span></div>`.key(

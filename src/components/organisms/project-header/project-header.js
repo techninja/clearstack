@@ -29,42 +29,46 @@ export default define({
       <div class="project-header">
         ${store.pending(project) && html`<div class="loading"><span class="spinner"></span></div>`}
         ${store.error(project) && html`<div class="error-message">${t('project.loadError')}</div>`}
-        ${store.ready(project) &&
-        !editing &&
-        html`
-          <div class="project-header-row">
-            <h2 class="project-header-name">${project.name}</h2>
-            <span class="project-header-sep">—</span>
-            <span class="project-header-desc">${project.description}</span>
-            <span class="project-header-meta">${formatDate(project.createdAt)}</span>
-            <app-badge
-              label="${statusTitle(project.status)}"
-              color="${statusColor(project.status)}"
-            ></app-badge>
-            <button
-              class="btn btn-secondary btn-xs"
-              onclick="${(host) => {
-                host.editing = true;
+        ${
+          store.ready(project) &&
+          !editing &&
+          html`
+            <div class="project-header-row">
+              <h2 class="project-header-name">${project.name}</h2>
+              <span class="project-header-sep">—</span>
+              <span class="project-header-desc">${project.description}</span>
+              <span class="project-header-meta">${formatDate(project.createdAt)}</span>
+              <app-badge
+                label="${statusTitle(project.status)}"
+                color="${statusColor(project.status)}"
+              ></app-badge>
+              <button
+                class="btn btn-secondary btn-xs"
+                onclick="${(host) => {
+                  host.editing = true;
+                }}"
+              >
+                ${t('project.edit')}
+              </button>
+            </div>
+          `
+        }
+        ${
+          editing &&
+          html`
+            <schema-form
+              endpoint="/api/projects"
+              entity-id="${projectId}"
+              onsubmit="${(host) => {
+                host.editing = false;
+                store.clear(ProjectModel);
               }}"
-            >
-              ${t('project.edit')}
-            </button>
-          </div>
-        `}
-        ${editing &&
-        html`
-          <schema-form
-            endpoint="/api/projects"
-            entity-id="${projectId}"
-            onsubmit="${(host) => {
-              host.editing = false;
-              store.clear(ProjectModel);
-            }}"
-            oncancel="${(host) => {
-              host.editing = false;
-            }}"
-          ></schema-form>
-        `}
+              oncancel="${(host) => {
+                host.editing = false;
+              }}"
+            ></schema-form>
+          `
+        }
       </div>
     `,
     shadow: false,

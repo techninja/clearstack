@@ -55,26 +55,28 @@ export default define({
           >
             <app-icon name="shapes" size="sm"></app-icon>
           </button>
-          ${shapesOpen &&
-          html`
-            <div class="shapes-picker">
-              ${SHAPES.map(
-                (s) => html`
-                  <button
-                    class="shape-item ${activeTool === 'shape:' + s.id ? 'active' : ''}"
-                    title="${s.name}"
-                    onclick="${(host) => {
-                      host.activeTool = 'shape:' + s.id;
-                      host.shapesOpen = false;
-                      dispatch(host, 'tool-change', { detail: 'shape:' + s.id, bubbles: true });
-                    }}"
-                  >
-                    <app-icon name="${s.iconName}" size="sm"></app-icon>
-                  </button>
-                `,
-              )}
-            </div>
-          `}
+          ${
+            shapesOpen &&
+            html`
+              <div class="shapes-picker">
+                ${SHAPES.map(
+                  (s) => html`
+                    <button
+                      class="shape-item ${activeTool === 'shape:' + s.id ? 'active' : ''}"
+                      title="${s.name}"
+                      onclick="${(host) => {
+                        host.activeTool = 'shape:' + s.id;
+                        host.shapesOpen = false;
+                        dispatch(host, 'tool-change', { detail: 'shape:' + s.id, bubbles: true });
+                      }}"
+                    >
+                      <app-icon name="${s.iconName}" size="sm"></app-icon>
+                    </button>
+                  `,
+                )}
+              </div>
+            `
+          }
         </div>
       </div>
     `,

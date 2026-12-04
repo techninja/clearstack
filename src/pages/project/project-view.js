@@ -54,15 +54,17 @@ export default define({
                   ${t('task.addTask')}
                 </button>
               </div>
-              ${addingTask &&
-              html`
-                <schema-form
-                  endpoint="/api/tasks"
-                  defaults="${JSON.stringify({ projectId })}"
-                  onsubmit="${onTaskCreated}"
-                  oncancel="${toggleAddTask}"
-                ></schema-form>
-              `}
+              ${
+                addingTask &&
+                html`
+                  <schema-form
+                    endpoint="/api/tasks"
+                    defaults="${JSON.stringify({ projectId })}"
+                    onsubmit="${onTaskCreated}"
+                    oncancel="${toggleAddTask}"
+                  ></schema-form>
+                `
+              }
               <task-list project-id="${projectId}"></task-list>
             </div>
           </div>

@@ -65,23 +65,25 @@ export default define({
           color="${priorityColor(priority)}"
         ></app-badge>
         <span class="task-card-title">${title}</span>
-        ${confirming
-          ? html`
-              <span class="task-card-confirm">
-                ${t('task.deleteConfirm')}
-                <button class="btn btn-danger btn-xs" onclick="${confirmDelete}">
-                  ${t('task.deleteConfirmYes')}
+        ${
+          confirming
+            ? html`
+                <span class="task-card-confirm">
+                  ${t('task.deleteConfirm')}
+                  <button class="btn btn-danger btn-xs" onclick="${confirmDelete}">
+                    ${t('task.deleteConfirmYes')}
+                  </button>
+                  <button class="btn btn-secondary btn-xs" onclick="${cancelDelete}">
+                    ${t('task.deleteConfirmNo')}
+                  </button>
+                </span>
+              `
+            : html`
+                <button class="task-card-delete" onclick="${handleDeleteClick}">
+                  <app-icon name="x" size="sm"></app-icon>
                 </button>
-                <button class="btn btn-secondary btn-xs" onclick="${cancelDelete}">
-                  ${t('task.deleteConfirmNo')}
-                </button>
-              </span>
-            `
-          : html`
-              <button class="task-card-delete" onclick="${handleDeleteClick}">
-                <app-icon name="x" size="sm"></app-icon>
-              </button>
-            `}
+              `
+        }
       </div>
     `,
     shadow: false,
